@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hi, I’m Ruu.</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        color: #f3efe7;
+        background: #07121a;
+        font-family: system-ui, "Yu Gothic UI", Meiryo, sans-serif;
+      }
+      main {
+        isolation: isolate;
+        overflow: clip;
+      }
+      main::before {
+        content: "";
+        position: fixed;
+        inset: -4px;
+        z-index: -2;
+        filter: blur(1px);
+        background:
+          linear-gradient(90deg, #040c14be, #040c1428 67%, transparent),
+          url("./rain-street.png") 58% center / cover;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        main::before {
+          transform: translateY(var(--street-offset, 0px)) scale(1.06);
+        }
+      }
+      .hero {
+        min-height: 100svh;
+        display: grid;
+        align-items: center;
+        padding: 4rem clamp(1.75rem, 8vw, 9rem);
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .hero h1 {
+        margin: 0;
+        font-family: "Times New Roman", "Liberation Serif", serif;
+        font-variant-numeric: lining-nums;
+        font-size: clamp(2.75rem, 8vw, 7rem);
+        font-weight: 400;
+        letter-spacing: -.025em;
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+        text-shadow: 0 4px 28px #040c1499;
+      }
+      .hero .greeting {
+        margin: 0 0 .9rem;
+        color: #e1c7a6;
+        font: 500 clamp(.9rem, 1.5vw, 1.05rem) system-ui, sans-serif;
+        letter-spacing: .08em;
+      }
+      .hero .born {
+        margin: .8rem 0 0;
+        color: #d3dce0b8;
+        font: .78rem system-ui, sans-serif;
+        letter-spacing: .08em;
+      }
+      .hero p {
+        margin: 1.5rem 0 0;
+        line-height: 1.8;
+        text-shadow: 0 2px 12px #040c14;
+      }
+      a {
+        display: inline-block;
+        margin-top: 1.25rem;
+        padding: .45rem 0;
+        color: inherit;
+        font: .9rem system-ui, sans-serif;
+        text-underline-offset: .3em;
+      }
+      a:hover { color: #ffdeb5; }
+      a:focus-visible { outline: 2px solid #ffdeb5; outline-offset: 4px; }
+      .hero .links-title {
+        margin: 2.2rem 0 .25rem;
+        color: #e1c7a6;
+        font: 500 .72rem system-ui, sans-serif;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      .hero .github-link {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        margin-top: .25rem;
+        padding: .45rem 0;
+        text-decoration: none;
+      }
+      .github-link svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+      .profile {
+        padding: clamp(4rem, 9vw, 8rem) clamp(1.75rem, 8vw, 9rem);
+        background: linear-gradient(180deg, transparent, #040c1470 5rem, #040c1490);
+      }
+      .profile-inner { max-width: 68rem; margin: 0 auto; }
+      .profile section {
+        max-width: 68rem;
+        margin: 0;
+        padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+      }
+      .profile section + section { border-top: 1px solid #f3efe733; }
+      .profile h2 {
+        margin: 0 0 1rem;
+        font: 400 clamp(1.5rem, 4vw, 2.25rem) "Yu Mincho", "Hiragino Mincho ProN", serif;
+      }
+      .profile p {
+        margin: 0;
+        color: #d3dce0;
+        line-height: 1.9;
+      }
+      .profile p + p { margin-top: 1.25rem; }
+      .likes-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem 1rem;
+        color: #e1c7a6;
+        font-size: 1rem;
+      }
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+      .project-card {
+        display: block;
+        overflow: hidden;
+        border: 1px solid #dce8ec30;
+        border-radius: .75rem;
+        background: #091722c9;
+        color: inherit;
+        text-decoration: none;
+        transition: transform .25s ease, background-color .25s ease;
+      }
+      .project-card:hover { transform: translateY(-3px); background: #10212dcc; }
+      .project-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        background: #101b22;
+      }
+      .project-copy { padding: 1.1rem 1.25rem 1.35rem; }
+      .project-copy h3 { margin: 0 0 .55rem; font-size: 1.2rem; font-weight: 500; }
+      .project-copy p { color: #d3dce0; font-size: .92rem; }
+      @media (max-width: 680px) { .projects { grid-template-columns: 1fr; } }
+      .closing {
+        padding: 2.5rem 1.5rem 4rem;
+        color: #e1c7a6;
+        font: .85rem system-ui, sans-serif;
+        letter-spacing: .12em;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <canvas aria-hidden="true"></canvas>
+      <section class="hero" aria-labelledby="profile-name">
+        <div>
+          <h1 id="profile-name">Hi, I’m Ruu.</h1>
+          <p>Japanese Software Engineer.</p>
+          <p class="born">Born in 1997</p>
+          <h2 class="links-title">Links</h2>
+          <a class="github-link" href="https://github.com/Ruu5LP">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.59 1.2 3.22.92.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.15a10.64 10.64 0 0 1 5.57 0c2.12-1.45 3.06-1.15 3.06-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.5.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </section>
+      <div class="profile">
+        <div class="profile-inner">
+        <section>
+          <h2>About</h2>
+          <p>大学を中退後、声優を目指して養成所に入所。決められた期間内に事務所への所属には至らず、エンジニアを目指す。</p>
+          <p>2022年12月、未経験から社内SEとして入社。2025年10月からマネージャーに。自社サービスの開発に加え、メンバーのマネジメントや部署内のルール・プロジェクトの管理を担う。仕事では主にPHPやTypeScriptを使用。</p>
+        </section>
+        <section>
+          <h2>Likes</h2>
+          <p class="likes-list"><span>麻雀</span><span>カードゲーム</span><span>テニス</span><span>ダーツ</span><span>ボウリング</span></p>
+        </section>
+        <section>
+          <h2>Projects</h2>
+          <p>個人では、新しい技術を試しながらアプリを作っています。DiscordのBotや、趣味の麻雀を記録するアプリ、カードゲームの図鑑などを開発しています。</p>
+          <div class="projects">
+            <a class="project-card" href="https://github.com/Ruu5LP/MaaNanoJa">
+              <img src="https://raw.githubusercontent.com/Ruu5LP/MaaNanoJa/main/docs/screenshots/record-view.svg" alt="麻雀トラッカーの対局記録画面" loading="lazy">
+              <div class="project-copy">
+                <h3>麻雀トラッカー</h3>
+                <p>対局を記録して、スコアや成績を振り返れるWebアプリ。</p>
+              </div>
+            </a>
+            <a class="project-card" href="https://github.com/Ruu5LP/atelier-holo-card-catalog">
+              <img src="https://raw.githubusercontent.com/Ruu5LP/atelier-holo-card-catalog/main/assets/readme-preview.gif" alt="光が走るカード図鑑のプレビュー" loading="lazy">
+              <div class="project-copy">
+                <h3>カード図鑑</h3>
+                <p>カードを傾けると、絵が立体的に動いて光が変化する図鑑。</p>
+              </div>
+            </a>
+          </div>
+        </section>
+        </div>
+      </div>
+      <footer class="closing">Thanks for visiting.</footer>
+    </main>
+    <script>
+      const canvas = document.querySelector("canvas");
+      const context = canvas.getContext("2d");
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      const page = document.querySelector("main");
+      let width, height, drops, frame, previousTime;
+
+      function updateStreetOffset() {
+        const maxScroll = page.offsetHeight - document.documentElement.clientHeight;
+        const progress = Math.min(1, Math.max(0, scrollY / Math.max(1, maxScroll)));
+        const offset = progress * Math.min(20, document.documentElement.clientHeight * .022);
+        page.style.setProperty("--street-offset", `${offset}px`);
+      }
+
+      addEventListener("scroll", updateStreetOffset, { passive: true });
+      addEventListener("resize", updateStreetOffset);
+      addEventListener("pageshow", updateStreetOffset);
+      updateStreetOffset();
+
+      function resize() {
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        const scale = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        context.setTransform(scale, 0, 0, scale, 0, 0);
+        const count = Math.min(340, Math.round(width * height / 4300));
+        drops = Array.from({ length: count }, () => {
+          const depth = Math.random();
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            depth,
+            speed: 210 + depth * 850,
+            length: 5 + depth * depth * 38,
+            opacity: .035 + depth * .16,
+            size: .35 + depth * .8,
+            hue: Math.random() < .75 ? 202 : 34
+          };
+        });
+      }
+
+      function draw(time) {
+        const delta = previousTime === undefined ? 0 : Math.min((time - previousTime) / 1000, .035);
+        previousTime = time;
+        context.clearRect(0, 0, width, height);
+        for (const drop of drops) {
+          drop.y += drop.speed * delta;
+          drop.x -= drop.speed * .14 * delta;
+          if (drop.y > height + drop.length) {
+            drop.y = -Math.random() * 60;
+            drop.x = Math.random() * (width + 40);
+          }
+          if (drop.x < -10) drop.x = width + 10;
+          const gradient = context.createLinearGradient(drop.x, drop.y - drop.length, drop.x, drop.y);
+          gradient.addColorStop(0, "transparent");
+          gradient.addColorStop(1, `hsla(${drop.hue}, 68%, 82%, ${drop.opacity})`);
+          context.strokeStyle = gradient;
+          context.lineWidth = drop.size;
+          context.beginPath();
+          context.moveTo(drop.x + drop.length * .14, drop.y - drop.length);
+          context.lineTo(drop.x, drop.y);
+          context.stroke();
+        }
+        frame = requestAnimationFrame(draw);
+      }
+
+      function updateAnimation() {
+        cancelAnimationFrame(frame);
+        previousTime = undefined;
+        if (!reducedMotion.matches && !document.hidden) {
+          frame = requestAnimationFrame(draw);
+        } else {
+          context.clearRect(0, 0, width, height);
+        }
+      }
+
+      if (context) {
+        resize();
+        reducedMotion.addEventListener("change", updateAnimation);
+        addEventListener("resize", resize);
+        document.addEventListener("visibilitychange", updateAnimation);
+        updateAnimation();
+      }
+    </script>
+  </body>
+</html>
+
