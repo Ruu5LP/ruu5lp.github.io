@@ -27,10 +27,14 @@
         z-index: -2;
         pointer-events: none;
         filter: blur(1px);
-        background:
+        background-image:
           linear-gradient(90deg, #040c14be, #040c1428 67%, transparent),
-          url("./rain-street-v2.jpg") 58% center / cover;
-        background-repeat: no-repeat;
+          url("./rain-street-v2.jpg");
+        background-repeat: no-repeat, no-repeat;
+        background-position: center, 58% center;
+        background-size:
+          100% 100%,
+          max(100vw, 66.667lvh) max(100lvh, 150vw);
       }
       .hero {
         min-height: 100svh;
