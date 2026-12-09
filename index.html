@@ -239,17 +239,17 @@
         canvas.width = Math.round(width * scale);
         canvas.height = Math.round(height * scale);
         context.setTransform(scale, 0, 0, scale, 0, 0);
-        const count = Math.min(340, Math.round(width * height / 4300));
+        const count = Math.min(440, Math.round(width * height / 3100));
         drops = Array.from({ length: count }, () => {
           const depth = Math.random();
           return {
             x: Math.random() * width,
             y: Math.random() * height,
             depth,
-            speed: 210 + depth * 850,
-            length: 5 + depth * depth * 38,
-            opacity: .035 + depth * .16,
-            size: .35 + depth * .8,
+            speed: 260 + depth * 820,
+            length: 9 + depth * depth * 48,
+            opacity: .12 + depth * .28,
+            size: .65 + depth * .95,
             hue: Math.random() < .75 ? 202 : 34
           };
         });
