@@ -13,23 +13,22 @@
         font-family: system-ui, "Yu Gothic UI", Meiryo, sans-serif;
       }
       main {
+        position: relative;
         isolation: isolate;
         overflow: clip;
       }
-      main::before {
-        content: "";
+      .street-background {
         position: fixed;
-        inset: -4px;
+        inset: -2%;
         z-index: -2;
+        pointer-events: none;
         filter: blur(1px);
         background:
           linear-gradient(90deg, #040c14be, #040c1428 67%, transparent),
           url("./rain-street-v2.jpg") 58% center / cover;
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        main::before {
-          transform: translateY(var(--street-offset, 0px));
-        }
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: 58% calc(50% + var(--street-offset, 0px));
       }
       .hero {
         min-height: 100svh;
@@ -165,6 +164,7 @@
   </head>
   <body>
     <main>
+      <div class="street-background" aria-hidden="true"></div>
       <canvas aria-hidden="true"></canvas>
       <section class="hero" aria-labelledby="profile-name">
         <div>
@@ -217,20 +217,7 @@
       const canvas = document.querySelector("canvas");
       const context = canvas.getContext("2d");
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-      const page = document.querySelector("main");
       let width, height, drops, frame, previousTime;
-
-      function updateStreetOffset() {
-        const maxScroll = page.offsetHeight - document.documentElement.clientHeight;
-        const progress = Math.min(1, Math.max(0, scrollY / Math.max(1, maxScroll)));
-        const offset = progress * Math.min(20, document.documentElement.clientHeight * .022);
-        page.style.setProperty("--street-offset", `${offset}px`);
-      }
-
-      addEventListener("scroll", updateStreetOffset, { passive: true });
-      addEventListener("resize", updateStreetOffset);
-      addEventListener("pageshow", updateStreetOffset);
-      updateStreetOffset();
 
       function resize() {
         width = canvas.clientWidth;
