@@ -19,7 +19,11 @@
       }
       .street-background {
         position: fixed;
-        inset: -2%;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100lvh;
         z-index: -2;
         pointer-events: none;
         filter: blur(1px);
@@ -27,8 +31,6 @@
           linear-gradient(90deg, #040c14be, #040c1428 67%, transparent),
           url("./rain-street-v2.jpg") 58% center / cover;
         background-repeat: no-repeat;
-        background-size: cover;
-        background-position: 58% calc(50% + var(--street-offset, 0px));
       }
       .hero {
         min-height: 100svh;
