@@ -166,6 +166,9 @@
         background: #101b22;
       }
       .project-copy { padding: 1.1rem 1.25rem 1.35rem; }
+      .ruui-card { grid-column: 1 / -1; display: flex; align-items: center; }
+      .ruui-card svg { flex: 0 0 28%; width: 28%; }
+      .ruui-card .project-copy { padding-left: .5rem; }
       .project-copy h3 { margin: 0 0 .55rem; font-size: 1.2rem; font-weight: 500; }
       .project-copy p { color: #d3dce0; font-size: .92rem; }
       @media (max-width: 680px) { .projects { grid-template-columns: 1fr; } }
@@ -221,6 +224,23 @@
               <div class="project-copy">
                 <h3>カード図鑑</h3>
                 <p>カードを傾けると、絵が立体的に動いて光が変化する図鑑。</p>
+              </div>
+            </a>
+            <a class="project-card ruui-card" href="https://ruu5lp.github.io/RuuI/">
+              <svg viewBox="0 0 180 100" aria-hidden="true">
+                <rect x="18" y="24" width="144" height="52" rx="26" fill="#c7d9e4" opacity=".2"/>
+                <circle cx="45" cy="50" r="22" fill="#eee"/>
+                <path fill="#515760" d="M29 55C29 23 61 23 61 55Q61 67 45 67T29 55"/>
+                <g fill="white">
+                  <circle cx="40" cy="46" r="1.8"/><circle cx="50" cy="46" r="1.8"/>
+                  <path d="M42 50h6l-3 3zM36 66Q45 49 54 66Z"/>
+                  <path d="M113 61V48C113 25 145 25 145 48V61Q145 66 138 62Q133 58 129 63Q125 66 121 62Q113 67 113 61"/>
+                </g>
+                <circle cx="124" cy="48" r="2"/><circle cx="134" cy="48" r="2"/>
+              </svg>
+              <div class="project-copy">
+                <h3>RuuI. ↗</h3>
+                <p>ペンギンとおばけがスイッチや通知に顔を出す、16種類のUIアニメーション集。気に入った動きはCSSをコピーして使えます。</p>
               </div>
             </a>
           </div>
